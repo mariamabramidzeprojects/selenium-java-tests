@@ -18,11 +18,18 @@ public class Testtwo {
     public void runTest() {
         driver.get("https://automationexercise.com");
         driver.manage().window().maximize();
-        WebElement loginBtn = driver.findElement(By.cssSelector("a[href='/login"));
+        WebElement loginBtn = driver.findElement(By.cssSelector("a[href='/login']"));
         loginBtn.click();
         WebElement signInTxt = driver.findElement(By.xpath("//h2[text()='New User Signup!']"));
         String actualText =signInTxt.getText();
         Assert.assertEquals(actualText, "New User Signup!");
+        WebElement signInName = driver.findElement(By.cssSelector("input[data-qa='signup-name']"));
+        WebElement signInEmail = driver.findElement(By.cssSelector("input[data-qa='signup-email']"));
+        WebElement signInBtn = driver.findElement(By.cssSelector("button[data-qa='signup-button']"));
+        signInName.sendKeys("Mariam");
+        signInEmail.sendKeys("mariamabramidze2004@gmail.com");
+        signInBtn.click();
+
     }
 
     @AfterMethod
